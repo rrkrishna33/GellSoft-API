@@ -69,3 +69,12 @@ sudo -u postgres psql -d gellsoft_api -c "SELECT * FROM production ORDER BY id D
 cd /opt/GellSoft-API && sudo git pull && sudo npm install --omit=dev \
   && sudo -u gellsoftapi node --env-file=.env scripts/migrate.js && sudo pm2 restart gellsoft-api
 ```
+
+## Dashboard
+Choose a password of at least 12 letters and digits (`openssl rand -hex 12` makes one), then:
+```bash
+cd /opt/GellSoft-API
+nano .env      # add:  DASHBOARD_USER=admin   and   DASHBOARD_PASSWORD=<your password>
+pm2 restart gellsoft-api
+```
+Open `https://iotapi.gellsoft.com/dashboard` and sign in.

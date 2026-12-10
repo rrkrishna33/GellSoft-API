@@ -3,6 +3,7 @@ import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
 import { pool } from './db.js';
 import productionRoutes from './routes/production.js';
+import dashboardRoutes from './routes/dashboard.js';
 
 export async function buildApp({ logger = true } = {}) {
   // Behind Caddy on the same machine: trust its forwarded client IP, nobody else's.
@@ -18,6 +19,7 @@ export async function buildApp({ logger = true } = {}) {
 
   // One line per module.
   await app.register(productionRoutes, { prefix: '/v1' });
+  await app.register(dashboardRoutes);
 
   return app;
 }

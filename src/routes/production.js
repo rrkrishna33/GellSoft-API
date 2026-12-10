@@ -11,8 +11,8 @@ const body = {
 };
 
 export default async function productionRoutes(app) {
-  // onRequest: refuse unknown callers before reading what they sent.
-  app.addHook('onRequest', requireDevice);
+  // preParsing: after the rate limiter, and before reading what was sent.
+  app.addHook('preParsing', requireDevice);
 
   app.post(
     '/production',
