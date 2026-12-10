@@ -1,0 +1,13 @@
+# Append to /etc/caddy/Caddyfile; leave the other sites as they are.
+iotapi.gellsoft.com {
+	encode zstd gzip
+	request_body {
+		max_size 4KB
+	}
+	reverse_proxy 127.0.0.1:4100
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+}

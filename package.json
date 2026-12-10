@@ -1,0 +1,20 @@
+{
+  "name": "gellsoft-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.js",
+    "device": "node --env-file-if-exists=.env scripts/device.js",
+    "test": "node --env-file-if-exists=.env.test --test"
+  },
+  "dependencies": {
+    "@fastify/helmet": "^12.0.0",
+    "@fastify/rate-limit": "^10.0.0",
+    "fastify": "^5.0.0",
+    "pg": "^8.13.0"
+  }
+}
