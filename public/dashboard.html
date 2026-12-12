@@ -3,52 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GellSoft Production</title>
+<meta name="color-scheme" content="light dark">
+<title>Production · GellSoft</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M7 22V15m6 7V10m6 12v-8m6 8V7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-  :root { --bg: #f4f5f7; --card: #fff; --text: #1c2430; --muted: #66707f; --line: #e3e6ea;
-          --ok: #15803d; --bad: #b91c1c; --new: #fff4c2; }
+  :root {
+    --bg: #f1f4f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --line: #e2e8f0;
+    --accent: #2563eb; --accent-soft: #dbe7ff; --bar: #c7d6f5;
+    --ok: #15803d; --ok-bg: #dcfce7; --bad: #b91c1c; --bad-bg: #fee2e2; --idle-bg: #e8ecf2;
+    --new: #fff3bf; --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 14px rgba(15, 23, 42, .05);
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #11151b; --card: #1a2029; --text: #e6e9ee; --muted: #99a3b3; --line: #2b3340;
-            --ok: #4ade80; --bad: #f87171; --new: #4a421a; }
+    :root {
+      --bg: #0a1020; --card: #111a2e; --text: #e8edf7; --muted: #93a0b8; --line: #1f2c45;
+      --accent: #6ea8ff; --accent-soft: #1a2c52; --bar: #2a3d66;
+      --ok: #4ade80; --ok-bg: #12351f; --bad: #fca5a5; --bad-bg: #44181b; --idle-bg: #1b2740;
+      --new: #4a421a; --shadow: none;
+    }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 16px; font: 15px/1.45 system-ui, "Segoe UI", sans-serif;
-         background: var(--bg); color: var(--text); }
-  main { max-width: 900px; margin: 0 auto; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
-  h1 { font-size: 22px; margin: 4px 0; }
-  h2 { font-size: 16px; margin: 24px 0 8px; }
+  body { margin: 0; font: 15px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  .num { font-variant-numeric: tabular-nums; }
   .muted { color: var(--muted); }
-  .error { color: var(--bad); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
-  .name { display: flex; justify-content: space-between; font-weight: 600; }
-  .online { color: var(--ok); }
-  .offline { color: var(--bad); }
-  .big { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 6px 0 0; }
-  .table { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+
+  header { background: var(--card); border-bottom: 1px solid var(--line); }
+  .bar { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; flex: none; }
+  .brand { font-weight: 700; line-height: 1.1; }
+  .brand small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+  .live { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); text-align: right; }
+  .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); flex: none; animation: pulse 2s infinite; }
+  .live.stale .pulse { background: var(--bad); animation: none; }
+  .live.stale { color: var(--bad); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .55); } 80%, 100% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 20px; }
+  h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; }
+
+  .alert { background: var(--bad-bg); color: var(--bad); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-weight: 600; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .tile, .card, .table { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .tile { padding: 16px 18px; }
+  .tile .label { color: var(--muted); font-size: 13px; }
+  .tile .value { font-size: 30px; font-weight: 700; margin-top: 2px; }
+  .tile .value small { font-size: 15px; font-weight: 500; color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card { padding: 16px 18px; }
+  .card.off { border-color: var(--bad); }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .name { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+  .pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+  .pill.online { background: var(--ok-bg); color: var(--ok); }
+  .pill.offline { background: var(--bad-bg); color: var(--bad); }
+  .pill.idle { background: var(--idle-bg); color: var(--muted); }
+  .today { margin-top: 10px; display: flex; align-items: baseline; gap: 8px; }
+  .today .big { font-size: 42px; font-weight: 800; line-height: 1; }
+  .facts { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--muted); }
+
+  .chart { margin-top: 14px; }
+  .bars { display: flex; align-items: flex-end; gap: 3px; height: 54px; }
+  .bars i { flex: 1; min-height: 3px; border-radius: 3px 3px 1px 1px; background: var(--bar); }
+  .bars i.now { background: var(--accent); }
+  .bars i.future { background: transparent; border-bottom: 2px solid var(--line); border-radius: 0; min-height: 2px; }
+  .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .chart-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   tr:last-child td { border-bottom: 0; }
-  td.num, th.num { text-align: right; }
+  td.r, th.r { text-align: right; }
+  .chip { display: inline-block; padding: 1px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; }
+  .delta { color: var(--ok); font-weight: 600; }
+  .delta.flat { color: var(--muted); font-weight: 400; }
   tr.new td { background: var(--new); }
+  .empty { padding: 24px; text-align: center; color: var(--muted); }
+  @media (max-width: 520px) {
+    main { padding: 14px; }
+    .bar { padding: 10px 14px; }
+    .tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tile { padding: 10px 12px; }
+    .tile .label { font-size: 12px; }
+    .tile .value { font-size: 22px; }
+    .tile .value small { font-size: 12px; }
+    th, td { padding: 9px 8px; font-size: 13px; }
+    th:first-child, td:first-child { padding-left: 12px; }
+    th:last-child, td:last-child { padding-right: 12px; }
+    .chip { padding: 1px 7px; font-size: 12px; }
+  }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 8px 0 28px; }
 </style>
 </head>
 <body>
+<header>
+  <div class="bar">
+    <div class="logo" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 18v-5M10 18V8M15 18v-7M20 18V4"/></svg>
+    </div>
+    <div class="brand">GellSoft<small>Production monitor</small></div>
+    <div id="live" class="live"><span class="pulse"></span><span id="status">Loading…</span></div>
+  </div>
+</header>
 <main>
-  <header>
-    <h1>Production</h1>
-    <span id="status" class="muted">Loading…</span>
-  </header>
-  <div id="devices" class="cards"></div>
-  <h2>Last 50 readings</h2>
-  <div class="table">
+  <div id="alert" class="alert" hidden></div>
+
+  <section class="tiles" aria-label="Summary">
+    <div class="tile"><div class="label">Produced today</div><div class="value num" id="t-today">–</div></div>
+    <div class="tile"><div class="label">Machines online</div><div class="value num" id="t-online">–</div></div>
+    <div class="tile"><div class="label">Last reading</div><div class="value num" id="t-last">–</div></div>
+  </section>
+
+  <h2>Machines</h2>
+  <section id="devices" class="cards"></section>
+
+  <h2>Latest readings</h2>
+  <section class="table">
     <table>
-      <thead><tr><th>Time</th><th>Device</th><th class="num">Count</th></tr></thead>
+      <thead><tr><th>Time</th><th>Machine</th><th class="r">Count</th><th class="r">Change</th></tr></thead>
       <tbody id="readings"></tbody>
     </table>
-  </div>
+    <div id="none" class="empty" hidden>Nothing received yet.</div>
+  </section>
 </main>
+<footer>Refreshes every 10 seconds</footer>
 <script src="/dashboard/app.js"></script>
 </body>
 </html>

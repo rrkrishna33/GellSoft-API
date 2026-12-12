@@ -47,11 +47,14 @@ describe('dashboard', { skip: !process.env.DATABASE_URL && 'DATABASE_URL is not 
   });
 
   it('shows the page and the figures', async () => {
-    assert.match((await get('/dashboard')).body, /Last 50 readings/);
+    assert.match((await get('/dashboard')).body, /Latest readings/);
     const data = (await get('/dashboard/data')).json();
     const device = data.devices.find((d) => d.device_id === id);
     assert.equal(device.production_count, 5);
     assert.equal(device.produced_today, 55);
+    assert.equal(device.hourly.length, 24);
+    assert.equal(device.hourly[0], 55);
+    assert.equal(device.hourly[1], 0);
     assert.ok(data.readings.some((r) => r.device_id === id && r.production_count === 150));
   });
 
