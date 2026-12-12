@@ -3,124 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Production · GellSoft</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M7 22V15m6 7V10m6 12v-8m6 8V7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0c2a54">
+<title>Production Tracking</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314589f'/%3E%3Cpath d='M7 22V15m6 7V10m6 12v-8m6 8V7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #f1f4f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --line: #e2e8f0;
-    --accent: #2563eb; --accent-soft: #dbe7ff; --bar: #c7d6f5;
-    --ok: #15803d; --ok-bg: #dcfce7; --bad: #b91c1c; --bad-bg: #fee2e2; --idle-bg: #e8ecf2;
-    --new: #fff3bf; --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 14px rgba(15, 23, 42, .05);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0a1020; --card: #111a2e; --text: #e8edf7; --muted: #93a0b8; --line: #1f2c45;
-      --accent: #6ea8ff; --accent-soft: #1a2c52; --bar: #2a3d66;
-      --ok: #4ade80; --ok-bg: #12351f; --bad: #fca5a5; --bad-bg: #44181b; --idle-bg: #1b2740;
-      --new: #4a421a; --shadow: none;
-    }
+    --bg: #edf1f6; --navy: #0c2a54; --blue: #14589f; --card: #fff; --text: #1d2b3a;
+    --label: #6b7785; --faint: #c3d2e4; --line: #e3e9f0;
+    --ok: #1b8a3a; --warn: #b7791f; --bad: #c0392b; --bad-bg: #fde8e6;
+    --shadow: 0 1px 2px rgba(12, 42, 84, .06), 0 6px 16px rgba(12, 42, 84, .06);
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 Roboto, "Segoe UI", system-ui, sans-serif; }
   .num { font-variant-numeric: tabular-nums; }
-  .muted { color: var(--muted); }
 
-  header { background: var(--card); border-bottom: 1px solid var(--line); }
-  .bar { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
-  .logo { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; flex: none; }
-  .brand { font-weight: 700; line-height: 1.1; }
-  .brand small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
-  .live { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); text-align: right; }
-  .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); flex: none; animation: pulse 2s infinite; }
-  .live.stale .pulse { background: var(--bad); animation: none; }
-  .live.stale { color: var(--bad); }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .55); } 80%, 100% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } }
-  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  header { background: var(--navy); color: #fff; }
+  .top { max-width: 1040px; margin: 0 auto; padding: 22px 20px 24px; position: relative; }
+  .brand { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: #8fb2e3; }
+  h1 { margin: 2px 0 0; font-size: 30px; font-weight: 500; }
+  .sub { font-size: 13px; opacity: .9; margin-top: 2px; }
+  .live { position: absolute; right: 20px; top: 24px; font-size: 12px; color: #b9cdea; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; flex: none; }
+  .live.stale { color: #ffb4a9; }
+  .live.stale .dot { background: #ff7b6b; animation: none; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); } 80%, 100% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
 
-  main { max-width: 1040px; margin: 0 auto; padding: 20px; }
-  h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 12px; }
+  h2 { font-size: 19px; font-weight: 500; margin: 26px 0 12px; }
 
-  .alert { background: var(--bad-bg); color: var(--bad); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-weight: 600; }
+  .alert { background: var(--bad-bg); color: var(--bad); border-radius: 12px; padding: 11px 16px; margin: 18px 0 0; font-weight: 500; }
 
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-  .tile, .card, .table { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); }
-  .tile { padding: 16px 18px; }
-  .tile .label { color: var(--muted); font-size: 13px; }
-  .tile .value { font-size: 30px; font-weight: 700; margin-top: 2px; }
-  .tile .value small { font-size: 15px; font-weight: 500; color: var(--muted); }
+  .hero { background: var(--blue); color: #fff; border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow); }
+  .hero .label { color: #fff; font-size: 13px; letter-spacing: .03em; text-transform: uppercase; opacity: .92; }
+  .hero .value { font-size: 44px; font-weight: 400; line-height: 1.15; margin: 4px 0 2px; }
+  .hero .note { font-size: 14px; opacity: .85; }
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-  .card { padding: 16px 18px; }
-  .card.off { border-color: var(--bad); }
-  .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .name { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
-  .pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
-  .pill.online { background: var(--ok-bg); color: var(--ok); }
-  .pill.offline { background: var(--bad-bg); color: var(--bad); }
-  .pill.idle { background: var(--idle-bg); color: var(--muted); }
-  .today { margin-top: 10px; display: flex; align-items: baseline; gap: 8px; }
-  .today .big { font-size: 42px; font-weight: 800; line-height: 1; }
-  .facts { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+  .tile { background: var(--card); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow); min-height: 118px; }
+  .label { font-size: 13px; letter-spacing: .03em; text-transform: uppercase; color: var(--label); }
+  .tile .value { font-size: 30px; font-weight: 400; color: var(--blue); margin-top: 8px; line-height: 1.15; }
+  .tile .note { font-size: 13px; color: var(--faint); margin-top: 2px; }
+  .tile .value.status { font-size: 25px; font-weight: 700; letter-spacing: .01em; text-transform: uppercase; }
+  .running { color: var(--ok) !important; }
+  .partly, .idle { color: var(--warn) !important; }
+  .offline { color: var(--bad) !important; }
+  .nodata { color: var(--label) !important; }
 
-  .chart { margin-top: 14px; }
+  .machines { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .machine { background: var(--card); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow); }
+  .machine dl { margin: 0; }
+  .machine .row { padding: 5px 0; }
+  .machine dt { display: inline; font-weight: 700; margin-right: 6px; }
+  .machine dd { display: inline; margin: 0; }
+  .machine .strong { font-weight: 700; text-transform: uppercase; }
+  .chart { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .chart-title { font-size: 12px; letter-spacing: .03em; text-transform: uppercase; color: var(--label); margin-bottom: 8px; }
   .bars { display: flex; align-items: flex-end; gap: 3px; height: 54px; }
-  .bars i { flex: 1; min-height: 3px; border-radius: 3px 3px 1px 1px; background: var(--bar); }
-  .bars i.now { background: var(--accent); }
+  .bars i { flex: 1; min-height: 3px; border-radius: 3px 3px 1px 1px; background: #bcd2ee; }
+  .bars i.now { background: var(--blue); }
   .bars i.future { background: transparent; border-bottom: 2px solid var(--line); border-radius: 0; min-height: 2px; }
-  .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
-  .chart-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--label); margin-top: 4px; }
 
-  .table { overflow-x: auto; }
+  .table { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; }
-  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  th { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--label); font-weight: 500; }
   th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   tr:last-child td { border-bottom: 0; }
   td.r, th.r { text-align: right; }
-  .chip { display: inline-block; padding: 1px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; }
-  .delta { color: var(--ok); font-weight: 600; }
-  .delta.flat { color: var(--muted); font-weight: 400; }
-  tr.new td { background: var(--new); }
-  .empty { padding: 24px; text-align: center; color: var(--muted); }
-  @media (max-width: 520px) {
-    main { padding: 14px; }
-    .bar { padding: 10px 14px; }
-    .tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .tile { padding: 10px 12px; }
-    .tile .label { font-size: 12px; }
-    .tile .value { font-size: 22px; }
-    .tile .value small { font-size: 12px; }
-    th, td { padding: 9px 8px; font-size: 13px; }
-    th:first-child, td:first-child { padding-left: 12px; }
-    th:last-child, td:last-child { padding-right: 12px; }
-    .chip { padding: 1px 7px; font-size: 12px; }
+  .chip { display: inline-block; padding: 1px 9px; border-radius: 99px; background: #e3edfa; color: var(--blue); font-size: 13px; font-weight: 500; }
+  .delta { color: var(--ok); font-weight: 500; }
+  .delta.flat { color: var(--label); font-weight: 400; }
+  tr.new td { background: #fff3bf; }
+  .empty { padding: 24px; text-align: center; color: var(--label); }
+
+  footer { text-align: center; color: var(--label); font-size: 13px; padding: 26px 20px 34px; line-height: 1.7; }
+
+  @media (min-width: 720px) {
+    .tiles { grid-template-columns: repeat(4, 1fr); }
+    .hero .value { font-size: 52px; }
   }
-  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 8px 0 28px; }
+  @media (max-width: 520px) {
+    .top { padding: 18px 16px 20px; }
+    .live { position: static; margin-top: 10px; }
+    main { padding: 4px 14px 8px; }
+    .tile { padding: 16px; }
+    .tile .value { font-size: 28px; }
+    .machines { grid-template-columns: 1fr; }
+    /* Each reading becomes two lines: time and machine, then count and change. */
+    thead { display: none; }
+    table, tbody { display: block; }
+    tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    tr:last-child { border-bottom: 0; }
+    td, td.r { padding: 0; border: 0; text-align: left; font-size: 14px; }
+    td:nth-child(2) { text-align: right; min-width: 0; }
+    td:nth-child(3) { font-weight: 500; }
+    td:nth-child(4) { text-align: right; }
+    .chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; padding: 1px 8px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <div class="bar">
-    <div class="logo" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 18v-5M10 18V8M15 18v-7M20 18V4"/></svg>
-    </div>
-    <div class="brand">GellSoft<small>Production monitor</small></div>
-    <div id="live" class="live"><span class="pulse"></span><span id="status">Loading…</span></div>
+  <div class="top">
+    <div class="brand">GellSoft</div>
+    <h1 id="title">TrackPro</h1>
+    <div class="sub">Production Tracking and Reporting</div>
+    <div id="live" class="live"><span class="dot"></span><span id="status">Loading…</span></div>
   </div>
 </header>
 <main>
   <div id="alert" class="alert" hidden></div>
 
-  <section class="tiles" aria-label="Summary">
-    <div class="tile"><div class="label">Produced today</div><div class="value num" id="t-today">–</div></div>
-    <div class="tile"><div class="label">Machines online</div><div class="value num" id="t-online">–</div></div>
-    <div class="tile"><div class="label">Last reading</div><div class="value num" id="t-last">–</div></div>
+  <h2>Production Overview</h2>
+  <section class="hero">
+    <div class="label" id="h-label">Total produced</div>
+    <div class="value num" id="h-total">–</div>
+    <div class="note">Lifetime production count</div>
+  </section>
+  <section class="tiles">
+    <div class="tile"><div class="label">Today's Production</div><div class="value num" id="t-today">–</div><div class="note unit"></div></div>
+    <div class="tile"><div class="label">Shift Production</div><div class="value num" id="t-shift">–</div><div class="note" id="n-shift"></div></div>
+    <div class="tile"><div class="label">Hourly Production</div><div class="value num" id="t-hour">–</div><div class="note unit"></div></div>
+    <div class="tile"><div class="label">Machine Status</div><div class="value status" id="t-state">–</div><div class="note" id="n-state"></div></div>
   </section>
 
-  <h2>Machines</h2>
-  <section id="devices" class="cards"></section>
+  <h2>Machine Information</h2>
+  <section id="machines" class="machines"></section>
 
-  <h2>Latest readings</h2>
+  <h2>Latest Readings</h2>
   <section class="table">
     <table>
       <thead><tr><th>Time</th><th>Machine</th><th class="r">Count</th><th class="r">Change</th></tr></thead>
@@ -129,7 +142,11 @@
     <div id="none" class="empty" hidden>Nothing received yet.</div>
   </section>
 </main>
-<footer>Refreshes every 10 seconds</footer>
+<footer>
+  <div id="foot-title">GellSoft TrackPro</div>
+  <div>Production Tracking and Reporting</div>
+  <div>Powered by GellSoft</div>
+</footer>
 <script src="/dashboard/app.js"></script>
 </body>
 </html>
